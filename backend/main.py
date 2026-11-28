@@ -7,6 +7,8 @@ from pydantic import BaseModel, Field
 from ml.train_model import load_data, train_model
 from ml.validation import validate_features
 from ml.model_comparison import compare_models 
+from fastapi.middleware.cors import CORSMiddleware
+
 
 
 
@@ -28,6 +30,18 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="ModelGuard AI", lifespan=lifespan)
+
+# Allow the local React application to access the API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
+
 
 
 class PredictionRequest(BaseModel):

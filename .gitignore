@@ -24,3 +24,11 @@ coverage.xml
 .idea/
 .DS_Store
 Thumbs.db
+# Ignore JavaScript dependencies
+node_modules/
+
+# Ignore generated frontend files
+dist/
+
+# Ignore JavaScript test coverage
+coverage/

@@ -1,0 +1,47 @@
+
+name: Frontend Tests
+
+# Trigger automated tests on pushes and pull requests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Only read access to repository content is required
+permissions:
+  contents: read
+
+jobs:
+  react-tests:
+    # Use a fresh Linux environment
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      # Download the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # Install Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # Install dependencies using the lockfile
+      - name: Install frontend dependencies
+        run: npm ci
+
+      # Run React automated tests
+      - name: Run frontend tests
+        run: npm exec -- vitest run
+
+      # Verify that the React application can be built
+      - name: Build frontend
+        run: npm run build
